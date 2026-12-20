@@ -9,7 +9,12 @@ export async function api<T>(url: string, init?: RequestInit): Promise<T> {
     },
   });
   const data = await response.json().catch(() => ({}));
-  if (response.status === 401 && typeof window !== "undefined" && !url.startsWith("/api/auth/")) {
+  if (
+    response.status === 401 &&
+    typeof window !== "undefined" &&
+    !url.startsWith("/api/auth/") &&
+    window.location.pathname !== "/login"
+  ) {
     window.location.replace(`/login?next=${encodeURIComponent(window.location.pathname)}`);
   }
   if (!response.ok) {

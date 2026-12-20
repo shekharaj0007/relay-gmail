@@ -5,30 +5,38 @@ import { Suspense, useEffect, useState } from "react";
 import { Button, Card, Field, inputClass } from "@/components/ui";
 import { api } from "@/lib/client";
 
+function nextPath(value: string | null) {
+  if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/login")) {
+    return "/";
+  }
+  return value;
+}
+
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [configured, setConfigured] = useState(true);
+  const destination = nextPath(searchParams.get("next"));
 
   useEffect(() => {
     api<{ required: boolean; configured: boolean; authenticated: boolean }>("/api/auth/status")
       .then((status) => {
         setConfigured(status.configured || !status.required);
         if (!status.required || status.authenticated) {
-          router.replace(searchParams.get("next") || "/");
+          router.replace(destination);
         }
       })
       .catch(() => undefined);
-  }, [router, searchParams]);
+  }, [destination, router]);
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError("");
     try {
       await api("/api/auth/login", { method: "POST", body: JSON.stringify({ password }) });
-      router.replace(searchParams.get("next") || "/");
+      router.replace(destination);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not sign in.");
     }

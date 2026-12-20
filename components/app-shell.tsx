@@ -34,6 +34,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [authRequired, setAuthRequired] = useState(false);
 
   useEffect(() => {
+    if (pathname === "/login") return;
     api<PublicSettings>("/api/settings")
       .then(setSettings)
       .catch(() => setSettings(null));
