@@ -4,7 +4,9 @@ Relay is a Gmail outreach studio. You write **one message**, paste **many Gmail 
 
 This repository is the hosted-ready version of that tool. Recipients never create an account. The owner signs in once, connects Gmail once, and then sends campaigns from a browser.
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
+GitHub: [shekharaj0007/relay-gmail](https://github.com/shekharaj0007/relay-gmail)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/shekharaj0007/relay-gmail)
 
 ## The problem it solves
 

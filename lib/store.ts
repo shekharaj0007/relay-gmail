@@ -11,7 +11,9 @@ import type {
   Template,
 } from "@/lib/types";
 
-const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
+const DATA_DIR =
+  process.env.DATA_DIR ||
+  (process.env.VERCEL ? path.join("/tmp", "relay-data") : path.join(process.cwd(), "data"));
 const STORE_PATH = path.join(DATA_DIR, "store.json");
 const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
 
