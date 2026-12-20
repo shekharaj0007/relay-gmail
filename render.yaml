@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: relay-gmail
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: RELAY_ACCESS_PASSWORD
+        sync: false
+      - key: RELAY_SESSION_SECRET
+        sync: false
+      - key: GMAIL_ADDRESS
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: FROM_NAME
+        sync: false
