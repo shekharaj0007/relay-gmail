@@ -11,7 +11,7 @@ export default function SettingsPage() {
   const [appPassword, setAppPassword] = useState("");
   const [fromName, setFromName] = useState("");
   const [signature, setSignature] = useState("");
-  const [delayMs, setDelayMs] = useState(1600);
+  const [delayMs, setDelayMs] = useState(0);
   const [copyToSelf, setCopyToSelf] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -97,11 +97,11 @@ export default function SettingsPage() {
               <input type="checkbox" checked={copyToSelf} onChange={(event) => setCopyToSelf(event.target.checked)} />
               Send a BCC copy of every email to myself
             </label>
-            <Field label="Pause between emails, in milliseconds">
+            <Field label="Extra pause between emails, in milliseconds. Use 0 for the fastest send.">
               <input
                 className={inputClass}
                 type="number"
-                min={400}
+                min={0}
                 max={10000}
                 value={delayMs}
                 onChange={(event) => setDelayMs(Number(event.target.value))}
@@ -130,7 +130,7 @@ export default function SettingsPage() {
             <li>5. Click Save, then Send test email to myself.</li>
           </ol>
           <p className="mt-5 text-sm leading-7 text-[var(--muted)]">
-            A regular Gmail account can usually send about 500 messages a day. Relay waits between emails so Gmail is less likely to pause the campaign.
+            A regular Gmail account can usually send about 500 messages a day. Leave the pause at 0 for the fastest send. Raise it only if Gmail starts limiting the campaign.
           </p>
         </Card>
       </div>

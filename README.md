@@ -139,6 +139,6 @@ Copy `.env.example` if you want a local env file. Never commit real secrets.
 ## Notes
 
 - A regular Gmail account can usually send about 500 messages a day.
-- Relay waits between messages to reduce Gmail rate-limit errors.
+- Relay keeps one Gmail connection open and sends several messages at once. An optional pause is available in Settings if Gmail starts limiting a campaign.
 - Use this only for mail you are allowed to send. Do not use it for spam.
 - Keep the access password and App Password private.

@@ -17,12 +17,18 @@ const DATA_DIR =
 const STORE_PATH = path.join(DATA_DIR, "store.json");
 const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
 
+function normalizeDelay(value: number | undefined) {
+  const delay = Number(value);
+  if (!Number.isFinite(delay) || delay === 1600) return 0;
+  return Math.min(10000, Math.max(0, Math.round(delay)));
+}
+
 const DEFAULT_SETTINGS: Settings = {
   gmailAddress: process.env.GMAIL_ADDRESS || "",
   appPassword: process.env.GMAIL_APP_PASSWORD || "",
   fromName: process.env.FROM_NAME || "",
   signature: "",
-  delayMs: 1600,
+  delayMs: 0,
   copyToSelf: false,
 };
 
@@ -90,7 +96,7 @@ export function toPublicSettings(settings: Settings): PublicSettings {
     gmailAddress: settings.gmailAddress,
     fromName: settings.fromName,
     signature: settings.signature,
-    delayMs: settings.delayMs,
+    delayMs: normalizeDelay(settings.delayMs),
     copyToSelf: Boolean(settings.copyToSelf),
     passwordSet: Boolean(settings.appPassword),
     connected: Boolean(settings.gmailAddress && settings.appPassword),
@@ -105,6 +111,7 @@ export async function getSettings() {
     appPassword: store.settings.appPassword || process.env.GMAIL_APP_PASSWORD || "",
     fromName: store.settings.fromName || process.env.FROM_NAME || "",
     copyToSelf: Boolean(store.settings.copyToSelf),
+    delayMs: normalizeDelay(store.settings.delayMs),
   };
 }
 
@@ -118,7 +125,7 @@ export async function saveSettings(patch: Partial<Settings>) {
         patch.appPassword === undefined || patch.appPassword === ""
           ? current.settings.appPassword
           : patch.appPassword.replaceAll(" ", ""),
-      delayMs: Math.min(10000, Math.max(400, Number(patch.delayMs ?? current.settings.delayMs) || 1600)),
+      delayMs: normalizeDelay(patch.delayMs ?? current.settings.delayMs),
       copyToSelf: patch.copyToSelf ?? current.settings.copyToSelf ?? false,
     },
   }));
